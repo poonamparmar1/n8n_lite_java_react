@@ -1,0 +1,309 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f5f5f5;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #1976d2;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background: white;
+  border-right: 1px solid #e0e0e0;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.sidebar h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.node-item {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f0f0f0;
+  border-radius: 4px;
+  cursor: grab;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.node-item:hover {
+  background: #e0e0e0;
+  border-color: #1976d2;
+}
+
+.node-item.dragging {
+  opacity: 0.5;
+}
+
+.workflow-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  background: white;
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.toolbar select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.toolbar button {
+  padding: 0.5rem 1rem;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.toolbar button:hover {
+  background: #1565c0;
+}
+
+.toolbar button.secondary {
+  background: #4caf50;
+}
+
+.toolbar button.secondary:hover {
+  background: #45a049;
+}
+
+.canvas {
+  flex: 1;
+  background: #fafafa;
+  position: relative;
+  overflow: auto;
+}
+
+.workflow-canvas {
+  min-height: 100%;
+  padding: 2rem;
+}
+
+.workflow-node {
+  background: white;
+  border: 2px solid #1976d2;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.workflow-node.input {
+  border-color: #4caf50;
+}
+
+.workflow-node.store {
+  border-color: #ff9800;
+}
+
+.workflow-node.rag {
+  border-color: #9c27b0;
+}
+
+.workflow-node.memory {
+  border-color: #f44336;
+}
+
+.workflow-node.output {
+  border-color: #2196f3;
+}
+
+.workflow-node h4 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.workflow-node .remove-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.execution-panel {
+  width: 350px;
+  background: white;
+  border-left: 1px solid #e0e0e0;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.execution-panel h3 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.execution-panel textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 1rem;
+}
+
+.execution-panel input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.execution-panel button {
+  width: 100%;
+  padding: 0.75rem;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.execution-panel button:hover {
+  background: #45a049;
+}
+
+.execution-panel button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.logs {
+  background: #f5f5f5;
+  padding: 1rem;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.logs div {
+  margin-bottom: 0.25rem;
+  color: #666;
+}
+
+.output {
+  background: #e8f5e9;
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid #4caf50;
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+}
+
+.modal-content h2 {
+  margin-bottom: 1rem;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.modal-content .buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.modal-content button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal-content button.primary {
+  background: #1976d2;
+  color: white;
+}
+
+.modal-content button.secondary {
+  background: #ccc;
+}
